@@ -5,6 +5,7 @@ Usage:
   cpm [sub-command] [args...]
 
 Sub-commands:
+  build, b        Build an executable bash script that can be added to the path.
   list, l         List available packages. When the argument '--installed'
                   is passed, it lists installed packages.
   install, i      Install a package.
@@ -14,3 +15,10 @@ Sub-commands:
 Arguments:
   --help, -h      Show instructions.
   --version, -v   Show version number.
+
+Examples:
+  cpm --help
+  cpm list --installed
+  cpm install zed
+  cpm upgrade bun
+  cpm remove deno
