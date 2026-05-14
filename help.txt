@@ -1,0 +1,16 @@
+Custom Package Manager
+A package manager for managing packages using custom commands.
+
+Usage:
+  cpm [sub-command] [args...]
+
+Sub-commands:
+  list, l         List available packages. When the argument '--installed'
+                  is passed, it lists installed packages.
+  install, i      Install a package.
+  upgrade, u      Upgrade a package.
+  remove, r       Uninstall a package
+
+Arguments:
+  --help, -h      Show instructions.
+  --version, -v   Show version number.
