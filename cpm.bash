@@ -3,14 +3,14 @@
 VERSION="0.1.1"
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
-: ${CUSTOM_PACKAGE_MANAGER_PACKAGES="$SCRIPT_DIR/packages"}
+PACKAGES=${CUSTOM_PACKAGE_MANAGER_PACKAGES:-"$SCRIPT_DIR/packages"}
 
 is_installed() {
   command -v "$1" &>/dev/null
 }
 
 list() {
-  local packages=$SCRIPT_DIR/packages/*
+  local packages=$PACKAGES/*
 
   if [ -n "$1" ]; then
     case $1 in
@@ -36,7 +36,7 @@ list() {
 run() {
   local package="$1"
   local command="$2"
-  local dir="$SCRIPT_DIR/packages/$package"
+  local dir="$PACKAGES/$package"
 
   if [ -d "$dir" ]; then
     local script="$dir/$command.bash"
